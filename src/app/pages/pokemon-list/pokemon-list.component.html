@@ -1,0 +1,348 @@
+<div class="pokemon-list-page min-h-screen bg-gray-50 pt-16">
+  <div class="container mx-auto px-4 py-8">
+    <!-- Page Header -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-gray-800 mb-4">Pokémon Collection</h1>
+      <p class="text-lg text-gray-600">Discover and explore all Pokémon with advanced search and filters</p>
+    </div>
+
+    <!-- Search and Filters Section -->
+    <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+      <!-- Basic Search -->
+      <form [formGroup]="searchForm" class="mb-4">
+        <div class="flex gap-4 items-center">
+          <div class="flex-1">
+            <nz-input-group [nzPrefix]="prefixTemplate" [nzSuffix]="suffixTemplate">
+              <input 
+                type="text" 
+                nz-input 
+                placeholder="Search Pokémon by name..." 
+                formControlName="search"
+              />
+            </nz-input-group>
+            <ng-template #prefixTemplate>
+              <span nz-icon nzType="search"></span>
+            </ng-template>
+            <ng-template #suffixTemplate>
+              <button 
+                nz-button 
+                nzType="text" 
+                nzSize="small" 
+                *ngIf="searchForm.get('search')?.value"
+                (click)="searchForm.get('search')?.setValue('')"
+              >
+                <span nz-icon nzType="close"></span>
+              </button>
+            </ng-template>
+          </div>
+          
+          <button 
+            nz-button 
+            nzType="default" 
+            (click)="clearFilters()"
+          >
+            <span nz-icon nzType="clear" class="mr-1"></span>
+            Clear All
+          </button>
+        </div>
+      </form>
+
+      <!-- Advanced Search Panel -->
+      <nz-collapse>
+        <nz-collapse-panel nzHeader="Advanced Filters" [nzActive]="true">
+          <form [formGroup]="advancedForm">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+              <!-- Type 1 Filter -->
+              <nz-form-item>
+                <nz-form-label>Primary Type</nz-form-label>
+                <nz-form-control>
+                  <nz-select 
+                    formControlName="type1" 
+                    nzPlaceHolder="Select type"
+                    nzAllowClear
+                  >
+                    <nz-option 
+                      *ngFor="let type of pokemonTypes" 
+                      [nzValue]="type" 
+                      [nzLabel]="type | titlecase"
+                    ></nz-option>
+                  </nz-select>
+                </nz-form-control>
+              </nz-form-item>
+
+              <!-- Type 2 Filter -->
+              <nz-form-item>
+                <nz-form-label>Secondary Type</nz-form-label>
+                <nz-form-control>
+                  <nz-select 
+                    formControlName="type2" 
+                    nzPlaceHolder="Select type"
+                    nzAllowClear
+                  >
+                    <nz-option 
+                      *ngFor="let type of pokemonTypes" 
+                      [nzValue]="type" 
+                      [nzLabel]="type | titlecase"
+                    ></nz-option>
+                  </nz-select>
+                </nz-form-control>
+              </nz-form-item>
+
+              <!-- Generation Filter -->
+              <nz-form-item>
+                <nz-form-label>Generation</nz-form-label>
+                <nz-form-control>
+                  <nz-select 
+                    formControlName="generation" 
+                    nzPlaceHolder="Select generation"
+                    nzAllowClear
+                  >
+                    <nz-option nzValue="1" nzLabel="Generation I"></nz-option>
+                    <nz-option nzValue="2" nzLabel="Generation II"></nz-option>
+                    <nz-option nzValue="3" nzLabel="Generation III"></nz-option>
+                    <nz-option nzValue="4" nzLabel="Generation IV"></nz-option>
+                    <nz-option nzValue="5" nzLabel="Generation V"></nz-option>
+                    <nz-option nzValue="6" nzLabel="Generation VI"></nz-option>
+                    <nz-option nzValue="7" nzLabel="Generation VII"></nz-option>
+                    <nz-option nzValue="8" nzLabel="Generation VIII"></nz-option>
+                    <nz-option nzValue="9" nzLabel="Generation IX"></nz-option>
+                  </nz-select>
+                </nz-form-control>
+              </nz-form-item>
+
+              <!-- Legendary Filter -->
+              <nz-form-item>
+                <nz-form-label>Legendary Status</nz-form-label>
+                <nz-form-control>
+                  <nz-select 
+                    formControlName="legendary" 
+                    nzPlaceHolder="Select status"
+                    nzAllowClear
+                  >
+                    <nz-option [nzValue]="true" nzLabel="Legendary"></nz-option>
+                    <nz-option [nzValue]="false" nzLabel="Non-Legendary"></nz-option>
+                  </nz-select>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+            <!-- Speed Range Filter -->
+            <div class="mb-4">
+              <nz-form-item>
+                <nz-form-label>Speed Range: {{ advancedForm.get('minSpeed')?.value }} - {{ advancedForm.get('maxSpeed')?.value }}</nz-form-label>
+                <nz-form-control>
+                  <div class="grid grid-cols-2 gap-4">
+                    <div>
+                      <nz-slider 
+                        formControlName="minSpeed"
+                        [nzMin]="0" 
+                        [nzMax]="200"
+                        [nzStep]="1"
+                        nzTooltipVisible="always"
+                      ></nz-slider>
+                    </div>
+                    <div>
+                      <nz-slider 
+                        formControlName="maxSpeed"
+                        [nzMin]="0" 
+                        [nzMax]="200"
+                        [nzStep]="1"
+                        nzTooltipVisible="always"
+                      ></nz-slider>
+                    </div>
+                  </div>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+            <!-- Sort Options -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <nz-form-item>
+                <nz-form-label>Sort By</nz-form-label>
+                <nz-form-control>
+                  <nz-select formControlName="sortBy">
+                    <nz-option nzValue="id" nzLabel="ID"></nz-option>
+                    <nz-option nzValue="name" nzLabel="Name"></nz-option>
+                    <nz-option nzValue="total" nzLabel="Total Stats"></nz-option>
+                    <nz-option nzValue="hp" nzLabel="HP"></nz-option>
+                    <nz-option nzValue="attack" nzLabel="Attack"></nz-option>
+                    <nz-option nzValue="defense" nzLabel="Defense"></nz-option>
+                    <nz-option nzValue="speed" nzLabel="Speed"></nz-option>
+                  </nz-select>
+                </nz-form-control>
+              </nz-form-item>
+
+              <nz-form-item>
+                <nz-form-label>Sort Order</nz-form-label>
+                <nz-form-control>
+                  <nz-select formControlName="sortOrder">
+                    <nz-option nzValue="asc" nzLabel="Ascending"></nz-option>
+                    <nz-option nzValue="desc" nzLabel="Descending"></nz-option>
+                  </nz-select>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </form>
+        </nz-collapse-panel>
+      </nz-collapse>
+
+    <!-- Actions Bar -->
+    <div class="actions-bar flex justify-between items-center mb-6">
+      <div class="flex items-center gap-4">
+        <!-- CSV Import -->
+        <nz-upload
+          nzAction="none"
+          nzAccept=".csv"
+          [nzShowUploadList]="false"
+        >
+          <button nz-button nzType="primary" [nzLoading]="importLoading">
+            <span nz-icon nzType="upload" class="mr-2"></span>
+            Import CSV
+          </button>
+        </nz-upload>
+
+        <!-- Results Count -->
+        <span class="text-gray-600">
+          Showing {{ pokemonList.length }} of {{ total }} Pokémon
+        </span>
+      </div>
+
+      <!-- Page Size Selector -->
+      <div class="flex items-center gap-2">
+        <span class="text-sm text-gray-600">Show:</span>
+        <nz-select 
+          nzSize="small"
+          class="w-20"
+        >
+          <nz-option 
+            *ngFor="let size of pageSizeOptions" 
+            [nzValue]="size" 
+            [nzLabel]="size.toString()"
+          ></nz-option>
+        </nz-select>
+      </div>
+    </div>
+
+    <!-- Pokemon Grid -->
+    <nz-spin [nzSpinning]="loading" nzSize="large">
+      <div class="pokemon-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 mb-6">
+        <nz-card 
+          *ngFor="let pokemon of pokemonList; trackBy: trackByPokemonId" 
+          class="pokemon-card cursor-pointer transform hover:scale-105 transition-all duration-300 hover:shadow-lg"
+          [nzCover]="coverTemplate"
+          [nzActions]="[actionFavorite, actionView]"
+          (click)="viewPokemonDetail(pokemon)"
+        >
+          <!-- Cover Template -->
+          <ng-template #coverTemplate>
+            <div class="relative h-48 bg-gradient-to-br from-blue-50 to-purple-50 flex items-center justify-center">
+              <img 
+                [src]="pokemon.image || pokemonService.getPokemonImageUrl(pokemon.id)" 
+                [alt]="pokemon.name"
+                class="w-full h-full object-contain pokemon-image"
+                [attr.loading]="'lazy'"
+                (error)="onImageError($event, pokemon)"
+              >
+              
+              <!-- Legendary Badge -->
+              <div *ngIf="pokemon.legendary" class="absolute top-2 right-2">
+                <nz-tag nzColor="gold" class="text-xs">
+                  <span nz-icon nzType="crown" class="mr-1"></span>
+                  Legendary
+                </nz-tag>
+              </div>
+            </div>
+          </ng-template>
+
+          <!-- Card Content -->
+          <nz-card-meta 
+            [nzTitle]="pokemon.name | titlecase"
+            [nzDescription]="'#' + pokemon.id.toString().padStart(3, '0')"
+          ></nz-card-meta>
+
+          <!-- Pokemon Types -->
+          <div class="mt-3" *ngIf="pokemon.type1">
+            <nz-tag 
+              [nzColor]="getTypeColor(pokemon.type1)"
+              class="text-white text-xs mr-1 mb-1"
+            >
+              {{ pokemon.type1 | titlecase }}
+            </nz-tag>
+            <nz-tag 
+              *ngIf="pokemon.type2"
+              [nzColor]="getTypeColor(pokemon.type2)"
+              class="text-white text-xs mr-1 mb-1"
+            >
+              {{ pokemon.type2 | titlecase }}
+            </nz-tag>
+          </div>
+
+          <!-- Pokemon Stats Preview -->
+          <div class="mt-3 text-xs text-gray-600">
+            <div class="flex justify-between">
+              <span>Total: {{ pokemon.total }}</span>
+              <span>Gen {{ pokemon.generation }}</span>
+            </div>
+          </div>
+
+          <!-- Action Templates -->
+          <ng-template #actionFavorite>
+            <span 
+              nz-icon 
+              [nzType]="pokemon.isFavorite ? 'heart' : 'heart'" 
+              [nzTheme]="pokemon.isFavorite ? 'fill' : 'outline'"
+              [class]="pokemon.isFavorite ? 'text-red-500' : 'text-gray-400'"
+              class="hover:text-red-600 cursor-pointer"
+              (click)="toggleFavorite(pokemon, $event)"
+            ></span>
+          </ng-template>
+
+          <ng-template #actionView>
+            <span 
+              nz-icon 
+              nzType="eye" 
+              nzTheme="outline" 
+              class="text-blue-500 hover:text-blue-600 cursor-pointer"
+              (click)="viewPokemonDetail(pokemon)"
+            ></span>
+          </ng-template>
+        </nz-card>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="!loading && pokemonList.length === 0" class="empty-state text-center py-16">
+        <span nz-icon nzType="inbox" class="text-6xl text-gray-400 mb-4"></span>
+        <h3 class="text-2xl font-semibold text-gray-600 mb-2">No Pokémon Found</h3>
+        <p class="text-gray-500 mb-6">Try adjusting your search criteria or import some Pokémon data.</p>
+        <button nz-button nzType="primary" (click)="clearFilters()">
+          <span nz-icon nzType="reload" class="mr-2"></span>
+          Reset Filters
+        </button>
+      </div>
+    </nz-spin>
+
+    <!-- Pagination -->
+    <div class="pagination-section flex justify-center mt-8" *ngIf="total > 0">
+      <nz-pagination
+        [nzPageIndex]="currentPage"
+        [nzTotal]="total"
+        [nzPageSize]="pageSize"
+        [nzShowSizeChanger]="false"
+        [nzShowQuickJumper]="true"
+        [nzShowTotal]="totalTemplate"
+        (nzPageIndexChange)="onPageChange($event)"
+      ></nz-pagination>
+      
+      <ng-template #totalTemplate let-total let-range="range">
+        {{ range[0] }}-{{ range[1] }} of {{ total }} Pokémon
+      </ng-template>
+    </div>
+  </div>
+
+  <!-- Pokemon Detail Modal -->
+  <app-pokemon-detail-modal
+    [(visible)]="detailModalVisible"
+    [pokemon]="selectedPokemon"
+    (close)="onDetailModalClose()"
+  ></app-pokemon-detail-modal>
+</div>

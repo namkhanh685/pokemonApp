@@ -1,0 +1,135 @@
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-600 via-purple-600 to-indigo-800">
+  <div class="bg-white/95 backdrop-blur-lg rounded-2xl shadow-2xl p-8 w-full max-w-md mx-4">
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <h1 class="text-2xl font-bold text-gray-800 mb-2">Welcome to PokéWorld</h1>
+      <p class="text-gray-600">Catch 'em all and become the very best!</p>
+    </div>
+
+    <!-- Tabs -->
+    <nz-tabset nzCentered [nzAnimated]="{ inkBar: true, tabPane: true }">
+      <!-- Login Tab -->
+      <nz-tab nzTitle="Login">
+        <form nz-form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="space-y-4">
+          <!-- Username -->
+          <nz-form-item class="mb-4">
+            <nz-form-control nzErrorTip="Please input your username!">
+              <nz-input-group nzPrefixIcon="user" class="h-12">
+                <input
+                  type="text"
+                  nz-input
+                  formControlName="username"
+                  placeholder="Username"
+                />
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+
+          <!-- Password -->
+          <nz-form-item class="mb-4">
+            <nz-form-control nzErrorTip="Please input your password!">
+              <nz-input-group nzPrefixIcon="lock" class="h-12">
+                <input
+                  [type]="passwordVisible ? 'text' : 'password'"
+                  nz-input
+                  formControlName="password"
+                  placeholder="Password"
+                />
+                <span
+                  nz-input-suffix
+                  nz-icon
+                  [nzType]="passwordVisible ? 'eye-invisible' : 'eye'"
+                  (click)="passwordVisible = !passwordVisible"
+                  class="cursor-pointer"
+                ></span>
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+
+          <!-- Login Button -->
+          <button
+            nz-button
+            nzType="primary"
+            nzSize="large"
+            nzBlock
+            [disabled]="!loginForm.valid"
+            class="h-12 bg-gradient-to-r from-blue-600 to-purple-600 border-0"
+          >
+            Sign In
+          </button>
+        </form>
+      </nz-tab>
+
+      <!-- Register Tab -->
+      <nz-tab nzTitle="Register">
+        <form nz-form [formGroup]="registerForm" (ngSubmit)="onRegister()" class="space-y-4">
+          <!-- Username -->
+          <nz-form-item class="mb-4">
+            <nz-form-control nzErrorTip="Please input your username!">
+              <nz-input-group nzPrefixIcon="user" class="h-12">
+                <input
+                  type="text"
+                  nz-input
+                  formControlName="username"
+                  placeholder="Choose a username"
+                />
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+
+          <!-- Email -->
+          <nz-form-item class="mb-4">
+            <nz-form-control nzErrorTip="Please input a valid email!">
+              <nz-input-group nzPrefixIcon="mail" class="h-12">
+                <input
+                  type="email"
+                  nz-input
+                  formControlName="email"
+                  placeholder="Your email address"
+                />
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+
+          <!-- Password -->
+          <nz-form-item class="mb-4">
+            <nz-form-control nzErrorTip="Password must be at least 8 characters!">
+              <nz-input-group nzPrefixIcon="lock" class="h-12">
+                <input
+                  [type]="registerPasswordVisible ? 'text' : 'password'"
+                  nz-input
+                  formControlName="password"
+                  placeholder="Create a password"
+                />
+                <span
+                  nz-input-suffix
+                  nz-icon
+                  [nzType]="registerPasswordVisible ? 'eye-invisible' : 'eye'"
+                  (click)="registerPasswordVisible = !registerPasswordVisible"
+                  class="cursor-pointer"
+                ></span>
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+
+          <!-- Register Button -->
+          <button
+            nz-button
+            nzType="primary"
+            nzSize="large"
+            nzBlock
+            [disabled]="!registerForm.valid"
+            class="h-12 bg-gradient-to-r from-green-600 to-blue-600 border-0"
+          >
+            Create Account
+          </button>
+        </form>
+      </nz-tab>
+    </nz-tabset>
+
+    <!-- Footer -->
+    <div class="text-center mt-6 pt-4 border-t border-gray-200">
+      <p class="text-sm text-gray-600">&copy; 2025 PokéWorld. All rights reserved.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,86 @@
+.pokemon-image {
+  transition: transform 0.3s ease;
+}
+
+.pokemon-card:hover .pokemon-image {
+  transform: scale(1.1);
+}
+
+/* Pokemon Card Animations */
+.pokemon-card {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #f0f0f0;
+}
+
+.pokemon-card:hover {
+  border-color: #1890ff;
+  box-shadow: 0 8px 24px rgba(24, 144, 255, 0.12);
+}
+
+/* Type Badges */
+.type-badge {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 2rem 0;
+  }
+  
+  .hero-section h1 {
+    font-size: 2.5rem;
+  }
+  
+  .featured-pokemon {
+    padding: 2rem 0;
+  }
+  
+  .cta-section {
+    padding: 2rem 0;
+  }
+  
+  .cta-section h2 {
+    font-size: 2rem;
+  }
+}
+
+/* Custom Ant Design Overrides */
+:host ::ng-deep .ant-card-actions {
+  background: rgba(248, 250, 252, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+:host ::ng-deep .ant-card-actions > li {
+  margin: 8px 0;
+}
+
+:host ::ng-deep .ant-card-actions > li > span {
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+:host ::ng-deep .ant-card-actions > li:hover > span {
+  transform: scale(1.2);
+}
+
+/* Loading Spinner */
+:host ::ng-deep .ant-spin-container {
+  min-height: 300px;
+}
+
+:host ::ng-deep .slick-slide {
+
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

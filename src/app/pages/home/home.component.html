@@ -1,0 +1,122 @@
+<div class="home-page">
+  <!-- Hero Section with Carousel -->
+  <section class="hero-section bg-gradient-to-br from-blue-600 via-purple-600 to-indigo-800 text-white py-16">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h1 class="text-5xl font-bold mb-4">Welcome to PokéWorld</h1>
+        <p class="text-xl opacity-90">Discover, collect, and explore the amazing world of Pokémon</p>
+      </div>
+
+      <!-- Video Carousel -->
+      <div class="mx-auto">
+        <h2 class="text-2xl font-semibold mb-6 text-center">Featured Pokémon Content</h2>
+        <nz-carousel nzAutoPlay>
+          <div nz-carousel-content *ngFor="let video of carouselVideos">
+            <div class="cursor-pointer h-64" (click)="openVideo(video)">
+              <img [src]="video.thumbnail" [alt]="video.title" class="w-full h-full object-contain rounded-lg shadow-lg">
+              <div class="absolute bg-black/30 inset-0 transition-all duration-300 rounded-lg flex items-center justify-center">
+                <div class="text-center">
+                  <span nz-icon nzType="play-circle" nzTheme="fill" class="text-6xl text-white mb-4"></span>
+                  <h3 class="text-xl font-semibold mb-2">{{ video.title }}</h3>
+                  <p class="text-sm opacity-90">{{ video.description }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nz-carousel>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Pokemon Section -->
+  <section class="featured-pokemon py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold text-gray-800 mb-4">Featured Pokémon</h2>
+        <p class="text-lg text-gray-600 mb-8">Discover some amazing Pokémon from our collection</p>
+        <button nz-button nzType="primary" nzSize="large" (click)="navigateToPokemonList()">
+          <span nz-icon nzType="unordered-list" class="mr-2"></span>
+          View All Pokémon
+        </button>
+      </div>
+
+      <!-- Pokemon Grid -->
+      <nz-spin [nzSpinning]="loading" nzSize="large">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+          <nz-card 
+            *ngFor="let pokemon of pokemonList" 
+            class="pokemon-card cursor-pointer transform hover:scale-105 transition-all duration-300 hover:shadow-lg"
+            [nzCover]="coverTemplate"
+            [nzActions]="[actionHeart, actionView]"
+            (click)="viewPokemonDetail(pokemon)"
+          >
+            <ng-template #coverTemplate>
+              <div class="relative h-48 bg-gradient-to-br from-blue-50 to-purple-50 flex items-center justify-center">
+                <img 
+                  [src]="pokemon.image" 
+                  [alt]="pokemon.name"
+                  class="w-full h-full object-contain pokemon-image"
+                  [attr.loading]="'lazy'"
+                  (error)="$event.target.src='https://via.placeholder.com/128x128?text=Pokemon'"
+                >
+              </div>
+            </ng-template>
+
+            <nz-card-meta 
+              [nzTitle]="pokemon.name | titlecase"
+              [nzDescription]="'#' + pokemon.id.toString().padStart(3, '0')"
+            ></nz-card-meta>
+
+            <!-- Pokemon Types -->
+            <div class="mt-3" *ngIf="pokemon.types && pokemon.types.length > 0">
+              <span 
+                *ngFor="let type of pokemon.types" 
+                class="inline-block px-2 py-1 rounded-full text-xs font-medium text-white mr-1 mb-1"
+                [style.background-color]="getTypeColor(type)"
+              >
+                {{ type | titlecase }}
+              </span>
+            </div>
+
+            <!-- Actions Templates -->
+            <ng-template #actionHeart>
+              <span nz-icon nzType="heart" nzTheme="outline" class="text-red-500 hover:text-red-600"></span>
+            </ng-template>
+            <ng-template #actionView>
+              <span nz-icon nzType="eye" nzTheme="outline" class="text-blue-500 hover:text-blue-600"></span>
+            </ng-template>
+          </nz-card>
+        </div>
+      </nz-spin>
+
+      <!-- Empty State -->
+      <div *ngIf="!loading && pokemonList.length === 0" class="text-center py-16">
+        <span nz-icon nzType="inbox" class="text-6xl text-gray-400 mb-4"></span>
+        <h3 class="text-2xl font-semibold text-gray-600 mb-2">No Pokémon Found</h3>
+        <p class="text-gray-500 mb-6">Import some Pokémon data to get started!</p>
+        <button nz-button nzType="primary" (click)="navigateToPokemonList()">
+          <span nz-icon nzType="plus" class="mr-2"></span>
+          Go to Pokémon List
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action Section -->
+  <section class="cta-section bg-gradient-to-r from-yellow-400 to-orange-500 py-16">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-4xl font-bold text-white mb-4">Ready to Start Your Adventure?</h2>
+      <p class="text-xl text-white opacity-90 mb-8">Join thousands of trainers in the ultimate Pokémon experience</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button nz-button nzSize="large" class="bg-white text-orange-500 border-white hover:bg-gray-100" (click)="navigateToPokemonList()">
+          <span nz-icon nzType="search" class="mr-2"></span>
+          Explore Pokémon
+        </button>
+        <button nz-button nzSize="large" nzType="primary" class="bg-blue-600 border-blue-600 hover:bg-blue-700">
+          <span nz-icon nzType="star" class="mr-2"></span>
+          Create Account
+        </button>
+      </div>
+    </div>
+  </section>
+</div>

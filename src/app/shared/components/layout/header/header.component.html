@@ -1,0 +1,87 @@
+<nz-header class="header bg-white shadow-md">
+  <div class="container mx-auto px-4 flex items-center justify-between h-full">
+    <!-- Logo -->
+    <div
+      class="logo flex items-center cursor-pointer"
+      (click)="navigateToHome()"
+    >
+      <span class="text-2xl mr-2">⚡</span>
+      <span class="text-xl font-bold text-blue-600">PokéWorld</span>
+    </div>
+
+    <!-- Navigation Menu -->
+    <ul nz-menu nzTheme="dark" nzMode="horizontal" class="flex-1 mr-2 border-0">
+      <li
+        nz-menu-item
+        routerLink="/home"
+        routerLinkActive="ant-menu-item-selected"
+      >
+        <span nz-icon nzType="home" class="mr-2"></span>
+        Home
+      </li>
+      <li
+        nz-menu-item
+        routerLink="/pokemon"
+        routerLinkActive="ant-menu-item-selected"
+      >
+        <span nz-icon nzType="unordered-list" class="mr-2"></span>
+        Pokémon List
+      </li>
+      <li
+        nz-menu-item
+        routerLink="/favorites"
+        routerLinkActive="ant-menu-item-selected"
+        *ngIf="isAuthenticated$ | async"
+      >
+        <span nz-icon nzType="heart" class="mr-2"></span>
+        Favorites
+      </li>
+    </ul>
+
+    <!-- User Section -->
+    <div class="user-section">
+      <ng-container *ngIf="isAuthenticated$ | async; else guestTemplate">
+        <!-- Authenticated User -->
+        <nz-dropdown-menu nzPlacement="bottomRight">
+          <div
+            class="flex items-center cursor-pointer hover:bg-gray-50 px-3 py-2 rounded"
+            nz-dropdown
+          >
+            <nz-avatar nzIcon="user" class="mr-2"></nz-avatar>
+            <span class="mr-2" *ngIf="currentUser$ | async as user">{{
+              user.username
+            }}</span>
+            <span nz-icon nzType="down"></span>
+          </div>
+          <ul nz-menu nzDropdownMenu>
+            <li nz-menu-item (click)="viewProfile()">
+              <span nz-icon nzType="user" class="mr-2"></span>
+              Profile
+            </li>
+            <li nz-menu-item (click)="viewFavorites()">
+              <span nz-icon nzType="heart" class="mr-2"></span>
+              My Favorites
+            </li>
+            <li nz-menu-divider></li>
+            <li nz-menu-item (click)="logout()">
+              <span nz-icon nzType="logout" class="mr-2"></span>
+              Logout
+            </li>
+          </ul>
+        </nz-dropdown-menu>
+      </ng-container>
+
+      <!-- Guest User -->
+      <ng-template #guestTemplate>
+        <div class="flex gap-2">
+          <button nz-button nzType="default" (click)="navigateToAuth()">
+            Login
+          </button>
+          <button nz-button nzType="primary" (click)="navigateToAuth()">
+            Sign Up
+          </button>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</nz-header>

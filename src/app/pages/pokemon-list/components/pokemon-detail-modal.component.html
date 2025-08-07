@@ -1,0 +1,173 @@
+<nz-modal
+      [(nzVisible)]="visible"
+      [nzFooter]="null"
+      [nzWidth]="800"
+      [nzBodyStyle]="{ padding: '24px' }"
+      (nzOnCancel)="onClose()"
+    >
+      <div *nzModalContent>
+        <nz-spin [nzSpinning]="loading">
+          <div *ngIf="pokemonDetail" class="pokemon-detail">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Pokemon Image and Basic Info -->
+              <div class="pokemon-image-section">
+                <div class="relative bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg p-6 text-center">
+                  <img 
+                    [src]="pokemonDetail.image || getPokemonImageUrl(pokemonDetail.id)" 
+                    [alt]="pokemonDetail.name"
+                    class="w-48 h-48 mx-auto object-contain mb-4"
+                    (error)="onImageError($event)"
+                  >
+                  
+                  <!-- Pokemon Number -->
+                  <div class="text-2xl font-bold text-gray-600 mb-2">
+                    #{{ pokemonDetail.id.toString().padStart(3, '0') }}
+                  </div>
+                  
+                  <!-- Pokemon Types -->
+                  <div class="flex justify-center gap-2 mb-4" *ngIf="pokemonDetail.type1">
+                    <nz-tag [nzColor]="getTypeColor(pokemonDetail.type1)" class="text-white font-medium">
+                      {{ pokemonDetail.type1 | titlecase }}
+                    </nz-tag>
+                    <nz-tag *ngIf="pokemonDetail.type2" [nzColor]="getTypeColor(pokemonDetail.type2)" class="text-white font-medium">
+                      {{ pokemonDetail.type2 | titlecase }}
+                    </nz-tag>
+                  </div>
+                  
+                  <!-- Legendary Badge -->
+                  <nz-tag *ngIf="pokemonDetail.legendary" nzColor="gold" class="font-medium">
+                    <span nz-icon nzType="crown" class="mr-1"></span>
+                    Legendary
+                  </nz-tag>
+                  
+                  <!-- Favorite Button -->
+                  <div class="mt-4">
+                    <button 
+                      nz-button 
+                      [nzType]="pokemonDetail.isFavorite ? 'primary' : 'default'"
+                      [nzLoading]="favoriteLoading"
+                      (click)="toggleFavorite()"
+                      class="w-full"
+                    >
+                      <span nz-icon [nzType]="pokemonDetail.isFavorite ? 'heart' : 'heart'" [nzTheme]="pokemonDetail.isFavorite ? 'fill' : 'outline'" class="mr-2"></span>
+                      {{ pokemonDetail.isFavorite ? 'Remove from Favorites' : 'Add to Favorites' }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pokemon Stats and Details -->
+              <div class="pokemon-stats-section">
+                <h3 class="text-lg font-semibold mb-4">Base Stats</h3>
+                
+                <!-- Total Stats -->
+                <div class="mb-4 p-3 bg-gray-50 rounded-lg">
+                  <div class="flex justify-between items-center">
+                    <span class="font-medium">Total</span>
+                    <span class="text-xl font-bold text-blue-600">{{ pokemonDetail.total }}</span>
+                  </div>
+                </div>
+
+                <!-- Individual Stats -->
+                <div class="space-y-4">
+                  <div class="stat-item">
+                    <div class="flex justify-between items-center mb-2">
+                      <span class="text-sm font-medium">HP</span>
+                      <span class="text-sm font-bold">{{ pokemonDetail.hp }}</span>
+                    </div>
+                    <nz-progress 
+                      nzStrokeColor="#f56565"
+                      [nzShowInfo]="false"
+                      [nzPercent]="getStatPercentage(pokemonDetail.hp, 255)"
+                      nzSize="small"
+                    ></nz-progress>
+                  </div>
+
+                  <div class="stat-item">
+                    <div class="flex justify-between items-center mb-2">
+                      <span class="text-sm font-medium">Attack</span>
+                      <span class="text-sm font-bold">{{ pokemonDetail.attack }}</span>
+                    </div>
+                    <nz-progress 
+                      nzStrokeColor="#f6ad55"
+                      [nzShowInfo]="false"
+                      [nzPercent]="getStatPercentage(pokemonDetail.attack, 255)"
+                      nzSize="small"
+                    ></nz-progress>
+                  </div>
+
+                  <div class="stat-item">
+                    <div class="flex justify-between items-center mb-2">
+                      <span class="text-sm font-medium">Defense</span>
+                      <span class="text-sm font-bold">{{ pokemonDetail.defense }}</span>
+                    </div>
+                    <nz-progress 
+                      nzStrokeColor="#48bb78"
+                      [nzShowInfo]="false"
+                      [nzPercent]="getStatPercentage(pokemonDetail.defense, 255)"
+                      nzSize="small"
+                    ></nz-progress>
+                  </div>
+
+                  <div class="stat-item">
+                    <div class="flex justify-between items-center mb-2">
+                      <span class="text-sm font-medium">Sp. Attack</span>
+                      <span class="text-sm font-bold">{{ pokemonDetail.spAttack }}</span>
+                    </div>
+                    <nz-progress 
+                      nzStrokeColor="#4299e1"
+                      [nzShowInfo]="false"
+                      [nzPercent]="getStatPercentage(pokemonDetail.spAttack, 255)"
+                      nzSize="small"
+                    ></nz-progress>
+                  </div>
+
+                  <div class="stat-item">
+                    <div class="flex justify-between items-center mb-2">
+                      <span class="text-sm font-medium">Sp. Defense</span>
+                      <span class="text-sm font-bold">{{ pokemonDetail.spDefense }}</span>
+                    </div>
+                    <nz-progress 
+                      nzStrokeColor="#9f7aea"
+                      [nzShowInfo]="false"
+                      [nzPercent]="getStatPercentage(pokemonDetail.spDefense, 255)"
+                      nzSize="small"
+                    ></nz-progress>
+                  </div>
+
+                  <div class="stat-item">
+                    <div class="flex justify-between items-center mb-2">
+                      <span class="text-sm font-medium">Speed</span>
+                      <span class="text-sm font-bold">{{ pokemonDetail.speed }}</span>
+                    </div>
+                    <nz-progress 
+                      nzStrokeColor="#ed8936"
+                      [nzShowInfo]="false"
+                      [nzPercent]="getStatPercentage(pokemonDetail.speed, 255)"
+                      nzSize="small"
+                    ></nz-progress>
+                  </div>
+                </div>
+
+                <nz-divider></nz-divider>
+
+                <!-- Additional Info -->
+                <div class="additional-info">
+                  <h4 class="text-md font-semibold mb-3">Additional Information</h4>
+                  <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <span class="text-gray-600">Generation:</span>
+                      <span class="ml-2 font-medium">{{ pokemonDetail.generation }}</span>
+                    </div>
+                    <div>
+                      <span class="text-gray-600">Legendary:</span>
+                      <span class="ml-2 font-medium">{{ pokemonDetail.legendary ? 'Yes' : 'No' }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nz-spin>
+      </div>
+    </nz-modal>
